@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leaderboard Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="logo">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Sales<span class="accent">Pro</span></div>
+            <div class="brand-sub">Analytics</div>
+          </div>
+        </div>
+      </div>
+
+     <nav class="nav-menu" id="navMenu">
+        <a class="nav-link" data-route="#" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+
+        <div class="nav-item has-sub">
+          <button class="nav-link submenu-toggle" type="button">
+            <i class="fa-solid fa-box"></i><span>Products</span><i class="fa-solid fa-chevron-down ms-auto caret"></i>
+          </button>
+          <div class="submenu">
+            <a href="add-product.html" class="sub-link">Add Product</a>
+            <a href="manage-product.html" class="sub-link">Manage Product</a>
+          </div>
+        </div>
+        <div class="nav-item has-sub">
+          <button class="nav-link submenu-toggle" type="button">
+            <i class="fa-solid fa-chart-bar"></i><span>Sales Report</span><i class="fa-solid fa-chevron-down ms-auto caret"></i>
+          </button>
+          <div class="submenu">
+            <a href="monthly-report.html" class="sub-link">Monthly</a>
+            <a href="yearly-report.html" class="sub-link">Yearly</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+        <a class="nav-link active" href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>
+        <a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+        
+        <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn btn-outline-danger w-100 logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="topbar d-flex align-items-center justify-content-between">
+        <div class="left-side d-flex align-items-center gap-3">
+          <button id="btnToggle" class="btn btn-ghost d-lg-none" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-info">
+            <h1 class="page-title">Leaderboard</h1>
+            <small class="text-muted">Top performing sales staff this month</small>
+          </div>
+        </div>
+        <div class="right-side d-flex align-items-center gap-2">
+          <div class="search d-none d-md-flex align-items-center">
+            <i class="fa-solid fa-magnifying-glass text-muted"></i>
+            <input class="form-control form-control-sm border-0 ms-2" placeholder="Search..." aria-label="Search" />
+          </div>
+          <button class="icon-btn" title="Notifications" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          
+          <div class="dropdown">
+            <button class="profile-btn dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Profile menu">
+              <i class="fa-regular fa-circle-user fa-lg"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item" href="profile.html"><i class="fa-regular fa-user"></i> Profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <section class="content container-fluid" data-aos="fade-up">
+
+        <div class="row g-4 justify-content-center text-center">
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="leaderboard-card silver">
+              <div class="leaderboard-badge">2</div>
+              <img src="https://picsum.photos/seed/user4/100" alt="Avatar" class="leaderboard-avatar">
+              <h5 class="mt-3 mb-1">Brian Edwards</h5>
+              <p class="text-muted">Sales Team</p>
+              <h4 class="leaderboard-sales">$42,500</h4>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up">
+            <div class="leaderboard-card gold">
+              <div class="leaderboard-badge">1</div>
+              <img src="https://picsum.photos/seed/user1/100" alt="Avatar" class="leaderboard-avatar">
+              <h5 class="mt-3 mb-1">Alex Xavier</h5>
+              <p class="text-muted">Sales Team</p>
+              <h4 class="leaderboard-sales">$51,200</h4>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="leaderboard-card bronze">
+              <div class="leaderboard-badge">3</div>
+              <img src="https://picsum.photos/seed/user3/100" alt="Avatar" class="leaderboard-avatar">
+              <h5 class="mt-3 mb-1">Jane Doe</h5>
+              <p class="text-muted">Sales Team</p>
+              <h4 class="leaderboard-sales">$38,900</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4 justify-content-center">
+          <div class="col-lg-9">
+            <div class="card customers-modern p-3">
+              <h5 class="card-title mb-3">All Rankings</h5>
+              <div class="customer-list">
+                <div class="customer-item">
+                  <div class="avatar leaderboard-rank">4</div>
+                  <div class="cust-info">
+                    <strong>George Oliver</strong>
+                    <div class="small text-muted">george@example.com</div>
+                  </div>
+                  <div class="amount">$29,100</div>
+                </div>
+                <div class="customer-item">
+                  <div class="avatar leaderboard-rank">5</div>
+                  <div class="cust-info">
+                    <strong>Isaac Neville</strong>
+                    <div class="small text-muted">isaac@example.com</div>
+                  </div>
+                  <div class="amount">$25,600</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+      <!-- <footer class="main-footer">
+        <div class="footer-left">
+          Made with <i class="fa-solid fa-heart" style="color: #E94B4B;"></i> — Premium White Dashboard
+        </div>
+        <div class="footer-right">
+          <a href="#">About</a>
+          <a href="#">Support</a>
+          <a href="#">Contact</a>
+        </div>
+      </footer> -->
+
+    </main> 
+  </div> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+
+    // Responsive Sidebar Toggle
+    const btnToggle = document.getElementById('btnToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    btnToggle?.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    sidebarOverlay?.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+    });
+
+    
+    // Submenu accordion open/close with slide animation
+    document.querySelectorAll('.submenu-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.parentElement;
+        const submenu = parent.querySelector('.submenu');
+        const caret = btn.querySelector('.caret');
+
+        const isOpen = parent.classList.toggle('open');
+
+        if (isOpen) {
+          submenu.style.maxHeight = submenu.scrollHeight + "px";
+          caret.style.transform = 'rotate(180deg)';
+        } else {
+          submenu.style.maxHeight = null;
+          caret.style.transform = '';
+        }
+      });
+    });
+
+    // Close other submenus when opening one
+    document.querySelectorAll('.submenu-toggle').forEach(t => {
+      t.addEventListener('click', (event) => { 
+        document.querySelectorAll('.nav-item.has-sub').forEach(item => {
+          if (!item.contains(event.target) && item.classList.contains('open')) {
+            item.classList.remove('open');
+            const submenu = item.querySelector('.submenu');
+            const caret = item.querySelector('.caret');
+            submenu.style.maxHeight = null;
+            if (caret) caret.style.transform = '';
+          }
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>

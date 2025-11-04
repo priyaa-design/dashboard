@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="logo">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Sales<span class="accent">Pro</span></div>
+            <div class="brand-sub">Analytics</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <a class="nav-link active" data-route="#" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+
+        <div class="nav-item has-sub">
+
+          <button class="nav-link submenu-toggle" type="button">
+            <i class="fa-solid fa-box"></i><span>Products</span><i class="fa-solid fa-chevron-down ms-auto caret"></i>
+          </button>
+          <div class="submenu">
+            <a href="add-product.html" class="sub-link">Add Product</a>
+            <a href="manage-product.html" class="sub-link">Manage Product</a>
+          </div>
+        </div>
+        <div class="nav-item has-sub">
+          <button class="nav-link submenu-toggle" type="button">
+            <i class="fa-solid fa-chart-bar"></i><span>Sales Report</span><i class="fa-solid fa-chevron-down ms-auto caret"></i>
+          </button>
+          <div class="submenu">
+            <a href="monthly-report.html" class="sub-link">Monthly</a>
+            <a href="yearly-report.html" class="sub-link">Yearly</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+        <a class="nav-link" href="leaderboard.html"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a>
+        <a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+       
+        <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn btn-outline-danger w-100 logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="topbar d-flex align-items-center justify-content-between">
+        <div class="left-side d-flex align-items-center gap-3">
+          <button id="btnToggle" class="btn btn-ghost d-lg-none" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-info">
+            <h1 class="page-title">Dashboard</h1>
+            <small class="text-muted">Sales overview & insights</small>
+          </div>
+        </div>
+        <div class="right-side d-flex align-items-center gap-2">
+          <div class="search d-none d-md-flex align-items-center">
+            <i class="fa-solid fa-magnifying-glass text-muted"></i>
+            <input class="form-control form-control-sm border-0 ms-2" placeholder="Search..." aria-label="Search" />
+          </div>
+          <button class="icon-btn" title="Notifications" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          
+          <div class="dropdown">
+            <button class="profile-btn dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Profile menu">
+              <i class="fa-regular fa-circle-user fa-lg"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item" href="profile.html"><i class="fa-regular fa-user"></i> Profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <section class="content container-fluid" data-aos="fade-up">
+        
+        <section class="kpi-circles py-2">
+          <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+              <div class="kpi-card">
+                <h5>Total Sales</h5>
+                <div class="kpi-body">
+                  <div class="progress-ring">
+                    <svg class="progress-svg" width="100" height="100">
+                      <circle class="progress-bg" cx="50" cy="50" r="42"></circle>
+                      <circle class="progress-value accent-1" cx="50" cy="50" r="42" data-progress="85"></circle>
+                    </svg>
+                    <div class="progress-center">
+                      <i class="fa-solid fa-sack-dollar accent-1-icon"></i>
+                      <div class="percent-text">85%</div>
+                    </div>
+                  </div>
+                  <div class="kpi-info">
+                    <h3>$5,000</h3>
+                    <p><span class="kpi-delta up">+10%</span> vs yesterday</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="kpi-card">
+                <h5>Total Orders</h5>
+                <div class="kpi-body">
+                  <div class="progress-ring">
+                    <svg class="progress-svg" width="100" height="100">
+                      <circle class="progress-bg" cx="50" cy="50" r="42"></circle>
+                      <circle class="progress-value accent-2" cx="50" cy="50" r="42" data-progress="70"></circle>
+                    </svg>
+                    <div class="progress-center">
+                      <i class="fa-solid fa-file-invoice-dollar accent-2-icon"></i>
+                      <div class="percent-text">70%</div>
+                    </div>
+                  </div>
+                  <div class="kpi-info">
+                    <h3>500</h3>
+                    <p><span class="kpi-delta up">+8%</span> vs yesterday</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="150">
+              <div class="kpi-card">
+                <h5>Products Sold</h5>
+                <div class="kpi-body">
+                  <div class="progress-ring">
+                    <svg class="progress-svg" width="100" height="100">
+                      <circle class="progress-bg" cx="50" cy="50" r="42"></circle>
+                      <circle class="progress-value accent-3" cx="50" cy="50" r="42" data-progress="60"></circle>
+                    </svg>
+                    <div class="progress-center">
+                      <i class="fa-solid fa-cubes-stacked accent-3-icon"></i>
+                      <div class="percent-text">60%</div>
+                    </div>
+                  </div>
+                  <div class="kpi-info">
+                    <h3>9</h3>
+                    <p><span class="kpi-delta up">+2%</span> vs yesterday</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+              <div class="kpi-card">
+                <h5>New Customers</h5>
+                <div class="kpi-body">
+                  <div class="progress-ring">
+                    <svg class="progress-svg" width="100" height="100">
+                      <circle class="progress-bg" cx="50" cy="50" r="42"></circle>
+                      <circle class="progress-value accent-4" cx="50" cy="50" r="42" data-progress="50"></circle>
+                    </svg>
+                    <div class="progress-center">
+                      <i class="fa-solid fa-user-group accent-4-icon"></i>
+                      <div class="percent-text">50%</div>
+                    </div>
+                  </div>
+                  <div class="kpi-info">
+                    <h3>12</h3>
+                    <p><span class="kpi-delta up">+3%</span> vs yesterday</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="dashboard-section py-4">
+          <div class="row g-4">
+
+            <div class="col-lg-6" data-aos="fade-right">
+              <div class="card dashboard-card chart-card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <h5 class="title">Sales Overview</h5>
+                    <small class="muted">Monthly revenue & orders</small>
+                  </div>
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary active">This Year</button>
+                    <button class="btn btn-outline-secondary">Compare</button>
+                  </div>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="chartSales"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+              <div class="card dashboard-card earnings h-100">
+                <div class="card-header d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <h5 class="title">Earnings</h5>
+                    <small class="muted">Total Expense</small>
+                  </div>
+                  <i class="fa-solid fa-wallet fa-lg accent-icon"></i>
+                </div>
+                <div class="earn-value mb-3">
+                  <div class="display-6 fw-bold">$6,078.76</div>
+                  <small class="muted">Profit is 48% higher than last month</small>
+                </div>
+                <div class="chart-wrap gauge"><canvas id="chartGauge"></canvas></div>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up">
+              <div class="card dashboard-card small-chart h-100">
+                <div class="card-header mb-2">
+                  <h6 class="title">Customer Fulfillment</h6>
+                  <small class="muted">This Month vs Last Month</small>
+                </div>
+                <div class="chart-wrap small"><canvas id="chartFulfill"></canvas></div>
+                <div class="data-row mt-3">
+                  <div>
+                    <small class="muted">This Month</small>
+                    <div class="fw-bold">$4,785</div>
+                  </div>
+                  <div>
+                    <small class="muted">Last Month</small>
+                    <div class="fw-bold">$4,029</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up">
+              <div class="card dashboard-card small-chart h-100">
+                <div class="card-header mb-2">
+                  <h6 class="title">Visitor Insights</h6>
+                  <small class="muted">Daily unique visitors</small>
+                </div>
+                <div class="chart-wrap small"><canvas id="chartVisitors"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-3 mt-3">
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="card trending-modern p-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">🔥 Trending Now</h5>
+                <a href="#" class="small text-muted">View All</a>
+              </div>
+              <div class="trend-grid">
+                <div class="trend-item">
+                  <img src="https://picsum.photos/400/240?1" alt="">
+                  <div class="trend-info">
+                    <h6>Home Decor Range</h6>
+                    <span class="trend-chip">78% Popularity</span>
+                  </div>
+                </div>
+                <div class="trend-item">
+                  <img src="https://picsum.photos/400/240?2" alt="">
+                  <div class="trend-info">
+                    <h6>Disney Princess Dress</h6>
+                    <span class="trend-chip">62% Popularity</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="card customers-modern p-3">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">👥 Customers</h5>
+                <a href="#" class="small text-muted">See All</a>
+              </div>
+              <div class="customer-list">
+                <div class="customer-item">
+                  <div class="avatar">AX</div>
+                  <div class="cust-info">
+                    <strong>Alex Xavier</strong>
+                    <div class="small text-muted">alex@example.com</div>
+                  </div>
+                  <div class="amount">$981.00</div>
+                </div>
+                <div class="customer-item">
+                  <div class="avatar">BE</div>
+                  <div class="cust-info">
+                    <strong>Brian Edwards</strong>
+                    <div class="small text-muted">brian@example.com</div>
+                  </div>
+                  <div class="amount">$199.00</div>
+                </div>
+                <div class="customer-item">
+                  <div class="avatar">GO</div>
+                  <div class="cust-info">
+                    <strong>George Oliver</strong>
+                    <div class="small text-muted">george@example.com</div>
+                  </div>
+                  <div class="amount">$809.00</div>
+                </div>
+                <div class="customer-item">
+                  <div class="avatar">IN</div>
+                  <div class="cust-info">
+                    <strong>Isaac Neville</strong>
+                    <div class="small text-muted">isaac@example.com</div>
+                  </div>
+                  <div class="amount">$923.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+       <!-- <footer class="main-footer">
+        <div class="footer-left">
+          Made with <i class="fa-solid fa-heart" style="color: #E94B4B;"></i> — Premium White Dashboard
+        </div>
+        <div class="footer-right">
+          <a href="#">About</a>
+          <a href="#">Support</a>
+          <a href="#">Contact</a>
+        </div>
+      </footer> -->
+
+    </main> </div> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+
+    // Responsive Sidebar Toggle
+    const btnToggle = document.getElementById('btnToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    btnToggle?.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    sidebarOverlay?.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+    });
+
+    // Submenu accordion open/close with slide animation
+    document.querySelectorAll('.submenu-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.parentElement;
+        const submenu = parent.querySelector('.submenu');
+        const caret = btn.querySelector('.caret');
+
+        const isOpen = parent.classList.toggle('open');
+
+        if (isOpen) {
+          submenu.style.maxHeight = submenu.scrollHeight + "px";
+          caret.style.transform = 'rotate(180deg)';
+        } else {
+          submenu.style.maxHeight = null;
+          caret.style.transform = '';
+        }
+      });
+    });
+
+    // Close other submenus when opening one
+    document.querySelectorAll('.submenu-toggle').forEach(t => {
+      t.addEventListener('click', (event) => { 
+        document.querySelectorAll('.nav-item.has-sub').forEach(item => {
+          if (!item.contains(event.target) && item.classList.contains('open')) {
+            item.classList.remove('open');
+            const submenu = item.querySelector('.submenu');
+            const caret = item.querySelector('.caret');
+            submenu.style.maxHeight = null;
+            if (caret) caret.style.transform = '';
+          }
+        });
+      });
+    });
+
+
+    // Sales Overview
+    const ctxSales = document.getElementById('chartSales').getContext('2d');
+    new Chart(ctxSales, {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [
+          { type: 'line', label: 'Revenue', data: [4200,5200,4800,7000,8800,7600,9800,9200,10400,9800,9400,11200], borderColor: '#6D5BBA', backgroundColor: 'rgba(109,91,186,0.08)', tension: 0.36, pointRadius: 3, yAxisID: 'y' },
+          { type: 'bar', label: 'Orders', data: [120,140,130,180,220,190,240,230,260,245,220,290], backgroundColor: 'rgba(137,207,240,0.6)', borderRadius: 8, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          y: { beginAtZero: true, position: 'left', grid: { color: 'rgba(0,0,0,0.04)' } },
+          y1: { beginAtZero: true, position: 'right', grid: { display: false } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // Fulfillment
+    const ctxFulfill = document.getElementById('chartFulfill').getContext('2d');
+    new Chart(ctxFulfill, {
+      type: 'line',
+      data: {
+        labels: ['W1','W2','W3','W4','W5','W6'],
+        datasets: [
+          { label: 'This Month', data: [40,80,30,90,70,60], backgroundColor: 'rgba(199,179,255,0.18)', borderColor: '#c7b3ff', fill: true, tension: 0.35 },
+          { label: 'Last Month', data: [30,60,45,50,40,55], backgroundColor: 'rgba(184,242,230,0.18)', borderColor: '#b8f2e6', fill: true, tension: 0.35 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { x: { display: false }, y: { display: false } } }
+    });
+
+    // Visitors
+    const ctxVisitors = document.getElementById('chartVisitors').getContext('2d');
+    new Chart(ctxVisitors, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{ label: 'Visitors', data: [60,80,70,150,130,180,200,170,190,160,150,210], fill: true, backgroundColor: 'rgba(184,242,230,0.18)', borderColor: '#b8f2e6', tension: 0.34 }] 
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false } } }
+    });
+
+    // Gauge
+    const ctxGauge = document.getElementById('chartGauge').getContext('2d');
+    new Chart(ctxGauge, {
+      type: 'doughnut',
+      data: { labels: ['Used','Left'], datasets: [{ data: [80,20], backgroundColor: ['#c7b3ff','#f3f4f8'] }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '70%', rotation: 270, circumference: 180, plugins: { legend: { display: false } } }
+    });
+
+    // KPI Progress Ring Animation
+    document.querySelectorAll('.progress-value').forEach(circle => {
+      const radius = 42;
+      const circumference = 2 * Math.PI * radius;
+      const progress = circle.getAttribute('data-progress');
+      circle.style.strokeDasharray = `${circumference}`;
+      circle.style.strokeDashoffset = `${circumference}`;
+      setTimeout(() => {
+        const offset = circumference - (progress / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+      }, 300);
+    });
+  </script>
+</body>
+</html>
